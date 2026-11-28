@@ -137,10 +137,20 @@ The dashboard shows nutrition, but logging food by hand is the reason nobody doe
 
 Claude identifies each item on the plate, estimates the portion from visual cues, and the bot writes a `nutrition-log` entry through the Google Health API. A caption like *"half portion"* or a correction like *"it was 3 roti"* is taken at face value.
 
+<figure style="max-width:360px;margin:2rem auto">
+<img src="/images/family-assistant-meal-log.jpg" alt="Telegram chat: a photo of a khakhra cracker, and the bot replying 'Logged dinner: Masala khakhra, 60 kcal, P 2g, C 7g, F 3g' with Fix and Undo buttons" loading="lazy" style="width:100%;border-radius:12px">
+<figcaption>One khakhra, recognised from a photo: 60 kcal, logged as dinner.</figcaption>
+</figure>
+
 Then it grew into a small health coach:
 
 - **8am:** *"What's your weight today?"* Reply with a number and you get your BMI, the healthy range for your height, a goal weight, and daily calorie, protein and step targets (resting needs from the Mifflin–St Jeor formula, actual burn from your Fitbit). Skip a day and it uses your last known weight.
 - **9pm:** the day in one message — steps, Active Zone Minutes, calories burned vs eaten, protein, sleep, resting heart rate — then *✅ what went well* and *💡 what to do tomorrow*, written by Claude from the numbers.
+
+<figure style="max-width:360px;margin:2rem auto">
+<img src="/images/family-assistant-evening-report.jpg" alt="Telegram chat: the bot's report for the day with steps, active minutes, calories burned and eaten, protein, resting heart rate, weight and BMI, followed by what went well" loading="lazy" style="width:100%;border-radius:12px">
+<figcaption>My first real report. Yes, that's my real weight: the reason for the whole meal-logging project. (The "2.553 steps" style numbers have since been fixed.)</figcaption>
+</figure>
 
 One last bug: after I reconnected Google with more permissions, the report still said *n/a*. The bot was holding on to an access token from the old connection for up to an hour. Clearing that cache when you reconnect fixed it.
 
