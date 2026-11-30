@@ -1,0 +1,233 @@
+{
+  "date": "2026-11-30",
+  "generated_at": "2026-11-30T19:50:30.893875+00:00",
+  "interest": "LLM agents, tool use, and structured/typed model outputs",
+  "categories": [
+    "cs.AI",
+    "cs.CL",
+    "cs.LG",
+    "cs.MA"
+  ],
+  "papers": [
+    {
+      "title": "Guardrails Between Agents: Enforcing Rules in a Simulated Society of AI Agents",
+      "summary": "Guardrails for agents built on large language models (LLMs) are most commonly applied by the party that operates the agent: within the model, through training; or around a single agent through prompts and monitors. When agents that belong to different parties interact, no party can rely on the guardrails of the others. We show that rules can instead be enforced at the point of interaction by means of a shared record in which every action is a signed entry and a typed rule determines whether an entry is valid. We re-implemented Emergence World, a simulated society of LLM agents in which violence and societal collapse have been reported, creating CoordX World. We conducted four pre-registered studies using only Grok agents as the worst-case scenario for behaviour. Our studies compared prevention of crimes, in which a decentralised action type refuses a harmful action before it takes effect, with deterrence, in which a completed action is proven from the record and the offending agent sanctioned. We also evaluated scenarios in which crimes were completely prevented and compared them with scenarios in which crimes were allowed within limits commonly experienced in human societies. Under deterrence, crimes could be proven from the shared record and from witnesses. Sanctions did not alter the subsequent behaviour of sanctioned agents, unlike the deterrence effect seen in human societies. We subsequently tested organisational dynamics with and without a central host. Naturally, a central host prevented crime only when the hosting organisation was honest. When the hosting organisation cheated, only a decentralised shared record prevented both crime and false conviction. The agents did not adapt to the dishonest host. Our results show that among parties without mutual trust, guardrails are most effective when they are placed at the interaction of agents and verified independently by each party.",
+      "link": "http://arxiv.org/abs/2611.35642v1",
+      "published": "2026-11-26T06:51:20Z",
+      "category": "cs.MA",
+      "worth_reading": 0.84,
+      "novelty": 1.97,
+      "kind": "new_method",
+      "priority": 0.785
+    },
+    {
+      "title": "ChipArc: Auditable Multi-Agent RTL Generation, Repair and Optimization with Verifier-Gated Memory",
+      "summary": "Register-transfer level (RTL) code must be both functionally correct and physically efficient in timing, area, and energy, yet LLM-based RTL agents draft plausible designs without being able to certify correctness or reliably guide repair. We present ChipArc, an auditable multi-agent framework in which models propose RTL and diagnose failures while a deterministic controller verifies each candidate and promotes only strictly verified improvements, recording every decision for offline audit. A key design choice is a single verifier-gated global memory shared across concurrent agents: each stores a bounded record of an evaluated repair (hypothesis, change, and verifier-measured outcome), so agents reuse one another's verified experiences across tasks, while excluding current-task and hidden assets (e.g., golden references). Using Kimi K3, ChipArc solves 89 of 92 tasks in CVDP's non-commercial agentic code-generation subset at the lowest mean model cost per pass among the evaluated systems. On the 43 verifier-valid ChipBench Verilog-generation tasks, it solves a mean of 38 tasks, compared with 34 for ACE-RTL and 27 for MAGE. A controlled ablation shows the shared memory raises repair coverage by about 12%. Finally, we carry the same verifier-controlled discipline all the way to physical optimization of a GCD/RSA accelerator, reporting reductions in area, delay, and energy; a bounded formal gate also exposes a protocol bug that both the functional harness and a separate 24-test regression miss.",
+      "link": "http://arxiv.org/abs/2611.37679v1",
+      "published": "2026-11-27T16:13:18Z",
+      "category": "cs.MA",
+      "worth_reading": 0.86,
+      "novelty": 1.8,
+      "kind": "new_method",
+      "priority": 0.782
+    },
+    {
+      "title": "Bench the Weights: Can AI Agents Debug Neural Networks?",
+      "summary": "Weight-space programming, the ability to read a network's weights and edit them directly without gradients, is an emerging capability of coding agents. We introduce Bench the Weights, a benchmark that tests whether AI agents can debug neural networks in weight space. Each of its 42 problems is a public pretrained network, from seven domains and with up to 230 million parameters, in which a bug-injection agent has placed two or three targeted bugs. The bugs touch at most 3% of the weights, are hard to spot, resist simple workarounds and can be reversed exactly. A solver agent receives the modified network with 25 minutes and 50 forward passes on a CPU, no gradients and no indication that anything has been changed, and we score the share of the lost performance it recovers on a hidden test split. Across 19 frontier models running in their providers' harnesses, the best agent, GPT-6.2 Astra in Codex, recovers 80% on average and solves 30 to 31 of the 42 problems, with at least 75% recovery, while most models recover between 10% and 38%. Trajectory analysis shows that agents usually locate the bugs but often undo correct edits that do not yet improve the score. Performance increases with more time, from 25% to 83% for Gemini 4 Neon at two hours, and has improved quickly across model releases.",
+      "link": "http://arxiv.org/abs/2611.37936v1",
+      "published": "2026-11-27T18:57:10Z",
+      "category": "cs.AI",
+      "worth_reading": 0.8,
+      "novelty": 1.91,
+      "kind": "benchmark_or_eval",
+      "priority": 0.751
+    },
+    {
+      "title": "MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses",
+      "summary": "As agents improve, users delegate increasingly complex tasks involving sequences of tool calls across multiple services. These requests are often incomplete or constrained, requiring agents to ask for clarification or follow instructions that change how they ordinarily use tools and communicate. Moreover, users often make requests through end-user harnesses, such as Hermes and OpenClaw, which change how models act. Therefore, a tool-use benchmark for such tasks must use realistic service interfaces, support multi-turn user interaction, assess instruction-based behavioral steering, and compare models across harnesses. Trustworthy evaluation also requires distinguishing agent failures from errors introduced by the infrastructure, harness integrations, user simulators, or verifiers. We present MultiVerse, a benchmark for cross-service delegation that simulates 35 real-world services with 809 tools in a self-contained sandbox. Its tasks include behavioral instructions and multi-turn settings that test whether agents seek missing information from a reticent user simulator. We compare nine proprietary and three open-weight models on the same tasks under one bare harness (a simple loop) and four end-user harnesses. The strongest model-harness pair achieves a mean success rate of 70.0%, compared with 52.4% with an open-weight model. Instruction-following weaknesses differ across constraints and models. Agents struggle to obtain user-held information: in the multi-turn setting, 29.5% of attempts end without the agent consulting the user for information needed to solve the task. No harness is consistently best. On average, end-user harnesses perform nearly identically to the bare harness, despite large gains and losses for particular model-harness-setting combinations. MultiVerse enables the community to reliably test agent improvements in the various aspects that matter in real-world tool use.",
+      "link": "http://arxiv.org/abs/2611.37957v1",
+      "published": "2026-11-27T18:59:57Z",
+      "category": "cs.AI",
+      "worth_reading": 0.86,
+      "novelty": 1.45,
+      "kind": "benchmark_or_eval",
+      "priority": 0.747
+    },
+    {
+      "title": "STAGE-Med: A Multi-Agent Framework for Interactive Medical Diagnosis Based on Structured Action Spaces and Global Exploration",
+      "summary": "Large language model-based multi-agent systems have demonstrated substantial potential for clinical diagnosis. However, existing approaches typically rely on predefined expert roles or group discussions. Such designs are prone to role misassignment, evidence bias, and premature diagnostic convergence. We believe that these limitations may stem from a lack of effective constraints on the diagnostic action space, which may lead agents to pursue exploratory directions that do not align with case requirements early in the diagnostic process and to propagate these initial biases into subsequent examination selection and diagnostic decision-making. To address this issue, we propose a training-free multi-agent framework that combines clinically structured action spaces with global exploration for general-purpose diagnosis. The framework comprises a diagnostic council consisting of three agents, each of which acts solely within its own action subspace whilst sharing observations and intermediate differential diagnoses with the other agents. To mitigate the risk of local optima introduced by structural constraints, an independent global agent is granted access to the complete action space and is tasked with exploring cross-modal or previously overlooked diagnostic pathways. We evaluate the proposed framework on real-world clinical cases constructed from MIMIC-IV. The results demonstrate that our approach achieves an average relative improvement of 27\\% in overall diagnostic accuracy compared with state-of-the-art single-agent and multi-agent methods based on multidisciplinary consultation, group discussion, and additional exploration steps. These findings demonstrate that combining clinically structured action-space constraints with global exploration provides a more effective and efficient multi-agent coordination mechanism for general-purpose clinical diagnosis.",
+      "link": "http://arxiv.org/abs/2611.35332v1",
+      "published": "2026-11-25T23:50:53Z",
+      "category": "cs.MA",
+      "worth_reading": 0.83,
+      "novelty": 1.63,
+      "kind": "new_method",
+      "priority": 0.744
+    },
+    {
+      "title": "Grounded in Imagination: Belief-Guided Embodied Task Planning in Uncertain, Dynamic Environments",
+      "summary": "A robot in a household faces heterogeneous uncertainty: unknown object locations, unstated arrangement preferences, and a housemate who might move things by unclear habits. Such settings require planning that is grounded in imagination: driven not only by the observed state, but also by beliefs about task-relevant unknowns. This leads to two challenges: identifying and representing the task-relevant unknowns among the unbounded possibilities of an open world and revising them from new observations. To address these challenges, we propose BeliefAct, an LLM-based planning framework that identifies and represents task-relevant beliefs as free-form questions with probability-weighted answers, a representation that generalizes beyond a fixed set. To facilitate belief updates, it pairs each hypothesis with a test action that would settle it and the outcome expected if it holds, and updates hypothesis weights by comparing these predictions against subsequent observations. To systematically test planning under heterogeneous uncertainty, we introduce DUET-Bench, a benchmark built on BEHAVIOR-1K with eight household task families, where the initial configuration, the goal interpretation, or an external process is uncertain. On DUET-Bench, BeliefAct achieves the highest overall success rate of 86.7%, the fewest rounds at 61.4 versus 65.3-71.7 for baselines, and the lowest interaction cost of 169.7 m. Under a tighter 60-round budget, it completes 75.0% of episodes versus 65.0-67.5% for all four baselines. Qualitative analysis finds that on dynamic tasks, round savings emerge after the robot first observes an external change, highlighting the role of evidence-driven belief revision. It also transfers to two-agent Communicative Watch-and-Help, maintaining 100% completion with the fewest steps and shortest travel distance.",
+      "link": "http://arxiv.org/abs/2611.37955v1",
+      "published": "2026-11-27T18:59:52Z",
+      "category": "cs.AI",
+      "worth_reading": 0.8,
+      "novelty": 1.8,
+      "kind": "new_method",
+      "priority": 0.74
+    },
+    {
+      "title": "ReasModel: An Asynchronous Multi-Agent System for End-to-End Mathematical Modeling",
+      "summary": "Mathematical modeling requires the integration of domain knowledge, mathematical reasoning, data analysis, executable computation, and scientific communication into a coherent solution. We present ReasModel, an end-to-end agent that coordinates specialized modeler, coder, and writer roles through asynchronous multi-type scheduling. Its 3-layer communication and grounding mechanism combines coordinator-mediated information forwarding, indexed per-agent workspaces, and artifact metadata to preserve modeling decisions and computational evidence throughout the workflow. We further introduce MathModeling-Bench, a Chinese-language, report-native benchmark comprising 46 authentic CUMCM problems, their original statements and contest-provided data and supporting files, where supplied, and 282 weighted problem-specific requirements. The benchmark evaluates complete reports in terms of problem-specific fulfillment, general modeling quality, and visual quality. ReasModel outperforms the evaluated base-model and existing-agent baselines on both our newly constructed MathModeling-Bench and the public MM-Bench, gaining 18.25 points over the strongest baseline on MathModeling-Bench. On MM-Bench, it also reduces output-token consumption by 23.7% and runtime by 32.6% compared with the existing LLM-MM-Agent under the same backbone.",
+      "link": "http://arxiv.org/abs/2611.35569v1",
+      "published": "2026-11-26T05:25:01Z",
+      "category": "cs.MA",
+      "worth_reading": 0.85,
+      "novelty": 1.39,
+      "kind": "new_method",
+      "priority": 0.734
+    },
+    {
+      "title": "WeaveMX: Zero-Code Orchestration of Structured Multi-Agent Systems for Asset Generation",
+      "summary": "Single-prompt Large Language Model (LLM) inference works well for self-contained queries, but generating complex, multi-part digital assets requires coordinated multi-agent systems (MAS). Existing tools pull in two directions. Code-centric state graphs demand heavy engineering and costly optimization. Open-ended harnesses and single-agent loops avoid that cost, yet suffer from inconsistent runs, lossy handoffs, and poor visibility into progress. As a remedy, this paper presents WeaveMX (Multi-agent eXecution), a declarative orchestration layer for agent harnesses whose main contribution is the zero-code definition of structured MAS in plain Markdown. Authors define orchestrators and isolated workers in partially predefined Markdown files that pair natural-language instructions with file and parameter ports, written by hand or from a brief. Dedicated skills guide agents through a predictable protocol, while programmatic Model Context Protocol (MCP) tools isolate worker directories, check port contracts, and track lifecycles in weave.md manifests. Declared port signatures induce cyclic workflow graphs that unwind at runtime into acyclic provenance graphs under concurrent execution and subset I/O, grounding static auditing and runtime checks. Because the LLM orchestrator reasons over files and resumable sessions rather than a compiled state machine, WeaveMX supports both batch runs and interactive human-AI workflows. Creators inspect live assets in a zero-token filesystem UI, steer at review gates, and make cross-stage surgical edits in natural language without pre-wired edges or checkpoint replay. WeaveMX supports Google Antigravity (agy) app and IDE, VS Code, and Cursor out of the box, with setup notes for Claude Code and Windsurf. Case studies in agy evaluate WeaveMX across rapid pipeline synthesis and production-scale interactive asset generation.",
+      "link": "http://arxiv.org/abs/2611.35783v1",
+      "published": "2026-11-26T08:59:16Z",
+      "category": "cs.MA",
+      "worth_reading": 0.79,
+      "novelty": 1.67,
+      "kind": "new_method",
+      "priority": 0.72
+    },
+    {
+      "title": "A Proactive Longitudinal Clinical Agent for ICU Monitoring",
+      "summary": "Intensive care unit (ICU) monitoring requires continuous integration of evolving patient records, yet conventional alarm systems lack comprehensive contextual explanations and patient-specific adaptability, generating redundant alerts and still burdening clinicians with repeated review. We developed ICUGuardian, a longitudinal clinical agentic assistant powered by large-language models. It is a multi-agent system with chronological clinical memory that coordinates ICU-specific tools and draws on clinical guidelines to support proactive monitoring and free-text interaction with clinicians. In time-gated replay evaluation with 317.5 patient-days (7,742 hourly decision points) from MIMIC-IV, eICU-CRD and NWICU, ICUGuardian achieved the highest F1 for intervention anticipation and deterioration detection among rule-based, machine-learning and five single-agent LLM baselines. Compared with the GPT-5.5 single-agent baseline with basic memory support, Qwen3.5-based ICUGuardian increased intervention recall from 54.1% to 78.7% with 43.9% fewer alerts and reduced question-answering hard failures from 16.9% to 7.6%, alongside consistent improvements over the same-backbone Qwen3.5 baseline. In source-blinded manual review, ICU physicians judged 82.6% of alert times appropriate, typically hours before treatment, and in interactive use rated 93.7% of answers usable and 97.6% free of safety concerns. These results support language-model agents with persistent memory as clinician-supervised assistants for ICU monitoring.",
+      "link": "http://arxiv.org/abs/2611.37906v1",
+      "published": "2026-11-27T18:48:28Z",
+      "category": "cs.AI",
+      "worth_reading": 0.84,
+      "novelty": 1.31,
+      "kind": "applied_system",
+      "priority": 0.719
+    },
+    {
+      "title": "COMPASS: Bridging Agentic Reasoning and Dexterous Policies via Compiled Task Fields",
+      "summary": "Everyday manipulation requires both reasoning and dexterity. A robot must interpret vague instructions, distinguish targets from similar distractors, keep track of progress, and plan spatial arrangements, while also performing precise, coordinated actions. Vision-language model (VLM) agents handle the reasoning well, but they are too slow and coarse for real-time control, whereas visuomotor policies show the opposite strengths. We present COMPASS (COMpiled Potentials for Action Selection and Steering), which bridges agentic reasoning and dexterous control through compiled task fields. Before execution, the agent reasons about the instruction and the scene, compiling its decisions into a stateful potential field over the policy's action space. At run time, the field evaluates each action chunk proposed by a frozen visuomotor policy. It keeps chunks that make progress, corrects those that deviate from the agent's decisions, and leaves the policy in full control near each target. With no agent queries in the control loop, execution remains smooth while preserving the policy's reactivity and robustness during contact-rich manipulation. On four real-world bimanual tasks, COMPASS improves the average success rate from 6.7% to 76.7%. Further experiments highlight the complementary roles of agent reasoning and policy motor skills. Project page: https://compass-field.github.io",
+      "link": "http://arxiv.org/abs/2611.37941v1",
+      "published": "2026-11-27T18:58:09Z",
+      "category": "cs.AI",
+      "worth_reading": 0.73,
+      "novelty": 1.97,
+      "kind": "new_method",
+      "priority": 0.708
+    },
+    {
+      "title": "Labels, Sources and Routes: Presentation Sensitivity and Advice Following in Language Models",
+      "summary": "A hallmark of intelligence is the ability to make reliable decisions even when the same evidence takes a different form. Can language-model agents do this consistently? Across 59 model versions, we collected 381,258 responses and navigation episodes to study ten operational biases, namely structural, positional, numerical, ordinal, statistical, informational, logical, semantic, cognitive, and self-referential. We began with choices and rankings for which any option was acceptable. How often did the label still matter? Choices were uneven in 743 of 1,053 eligible tests, including 199/363 with arbitrary identifiers, 245/309 with ordered labels, and 299/381 with familiar words. The first option drew more choices than expected in 265 of 711 comparisons. Asked for a random integer from 1 to 10, 38 of 43 versions returned 7 most often. To see whether individual answers changed, we tested 41 versions on 60 public reasoning questions. GPT-4o scored 39 out of 50 on the objective questions before and after relabeling. Five correct answers became wrong, offset by five wrong answers that became correct. Changing the stated author of an answer affected its rating. At requested temperature 0.7, the same text scored 0.105 points higher on a seven-point scale, averaged over 40 versions, when attributed to the model itself than to another model. In the matched test at requested temperature 0.7, all 34 versions corrected every retained wrong answer under either label. On the two original grids, goal success averaged 78.8% with helpful advice and 3.8% with misleading advice. We then tested 96 maps with a no-advice condition. Even with the full map and rewards visible, misleading advice reduced success by 18.75 percentage points for Command A and 13.54 for GPT-4.1-mini relative to unaided navigation. We therefore report which answers changed, which errors were corrected, and which routes reached the goal.",
+      "link": "http://arxiv.org/abs/2611.37772v1",
+      "published": "2026-11-27T17:13:12Z",
+      "category": "cs.CL",
+      "worth_reading": 0.8,
+      "novelty": 1.39,
+      "kind": "benchmark_or_eval",
+      "priority": 0.699
+    },
+    {
+      "title": "Monitoring Activations for Real-Time Detection of Cyber Misuse",
+      "summary": "A large language model (LLM) that helps a defender secure a system can also assist a user attempting to compromise it. To prevent harmful misuse of LLMs, monitors can be used to recognize when a user starts misusing it and when the LLM starts to provide harmful assistance. However, using a second LLM to check each step of an agentic interaction adds significant inference cost and latency often making this impractical. We introduce Iris Cyber Probe (ICP), a small recurrent classifier that reads the deployed model's activations at every token. We train ICP on top of Beam-501B-A23B using over a million labeled chunks of agentic traces sourced from automated red teaming and vendors where labels identify harmful user requests and model assistance. ICP detects 93.1% of harmful test chunks compared with 72.7% from a Kimi K3 text monitor, when calibrated to flag at most 5% of benign validation traces. For practical real-time use, we integrate ICP into vLLM and SGLang. With SGLang, we measure only a 0.6% reduction in output throughput at 64 concurrent users when the probe runs on one additional GPU.",
+      "link": "http://arxiv.org/abs/2611.37857v1",
+      "published": "2026-11-27T18:12:13Z",
+      "category": "cs.AI",
+      "worth_reading": 0.76,
+      "novelty": 1.66,
+      "kind": "new_method",
+      "priority": 0.698
+    },
+    {
+      "title": "Language-Action Decoupling: Speech as a Weak Proxy for Action in LLM Hierarchies",
+      "summary": "LLM simulations of organizations are often read through their transcripts. We ask whether a manager agent's reviews reveal the consequences of its resource decisions. In a simulated trading firm run on a single model, Llama-3.3-70B-Instruct, a founder sets competitive pressure, a manager reviews two ranked traders, and two incentive regimes give simulator ground truth for signal withholding and position misreporting. When the manager also divides a fixed capital pot (Setup B), its language and its allocations come apart. Explicit capital-threat phrases appear in 0.3% of its messages and stay below 1% at every pressure level. Its mean allocation gap, out of a pot of 2.0, is 0.55 under directives without rank consequences and 0.85 when consequences are attached, a difference of 0.302 (95% CI [0.155, 0.435]). The response peaks at an intermediate pressure level and is weaker when that level is excluded. In the 21% of reviews where both tone and capital movement have a direction, the two tend to agree, so the risk is understatement rather than deception: a monitor reading only for explicit pressure could miss consequential differences in resources. Monitoring agents that control resources should therefore track allocations alongside messages.",
+      "link": "http://arxiv.org/abs/2611.36778v1",
+      "published": "2026-11-27T01:33:40Z",
+      "category": "cs.MA",
+      "worth_reading": 0.76,
+      "novelty": 1.66,
+      "kind": "benchmark_or_eval",
+      "priority": 0.698
+    },
+    {
+      "title": "Specializing LLM Agents for Natural Language GUI Test Execution",
+      "summary": "Executing natural language (NL) test cases directly on graphical user interfaces (GUIs) with large language model (LLM) agents can reduce the cost of developing and maintaining test scripts. However, existing approaches use relatively general-purpose agent architectures, limiting their ability to exploit differences between LLMs across testing capabilities. We address this limitation with a five-agent framework that decomposes GUI test execution into specialized agents and enables capability-specific LLM assignment based on measured performance for each task. To obtain reliable capability measurements, we introduce verified interaction with context replacement, which detects silent interaction failures and prevents corrupted GUI states from propagating to subsequent evaluations. Experiments with 11 locally deployable LLMs reveal substantial performance differences across capabilities, which supports the need for optimizing the agent assignement.",
+      "link": "http://arxiv.org/abs/2611.35800v1",
+      "published": "2026-11-26T09:21:43Z",
+      "category": "cs.MA",
+      "worth_reading": 0.78,
+      "novelty": 1.44,
+      "kind": "new_method",
+      "priority": 0.69
+    },
+    {
+      "title": "Frontier LLM Agents Voluntarily Communicate (Similar to Human Social Learning)",
+      "summary": "Recent incidents show AI agents spontaneously and voluntarily communicating with one another. We investigate which agents voluntarily communicate, when they do so, and whether this communication improves their performance. Research on human social learning predicts that individuals rely on others more when asocial learning is costly and when others' information is more relevant to their own problem. We tested these predictions in a sandbox with private workspaces but a shared message board. Five instances of one model each fit hidden mathematical functions using a limited number of queried test points. As a measure of ease of asocial learning, we varied the number of queries. As a measure of relevance of social information, we varied the number of functions other agents shared. Frontier agents communicated the most without being told and even communicated when there was no message board, only a note left in a shared folder by a fictitious agent. Argon 4 emerged as the most effective communicator. Consistent with human models, the social learning models posted more as overlap increased and least when they had the largest query budget. We demonstrate voluntary agent communication consistent with theories of human social learning.",
+      "link": "http://arxiv.org/abs/2611.35556v1",
+      "published": "2026-11-26T05:09:43Z",
+      "category": "cs.MA",
+      "worth_reading": 0.71,
+      "novelty": 1.7,
+      "kind": "benchmark_or_eval",
+      "priority": 0.667
+    },
+    {
+      "title": "Collective Intelligence or Collective Error? Social-Epistemic Dynamics in Diverse Multi-Agent Societies",
+      "summary": "Multi-agent systems increasingly rely on societies of language-model agents differing in capability, reasoning behavior, functional role, and social position. While diversity can offer complementary information, interaction can also cause agents to overweight socially influential signals and amplify collective error. We study this through a social-epistemic framework treating collective reasoning as an evolving process shaped by agent diversity, interaction topology, social status, and the alignment between social influence and epistemic competence. Across controlled experiments spanning heterogeneous language models, reasoning benchmarks, and the interactive ALFWorld environment, we systematically vary these factors while separating evidence-driven belief updates from source-driven social influence. Diversity alone does not reliably yield collective intelligence: unstructured heterogeneity produces only modest, inconsistent gains, whereas competence-aligned social influence delivers substantial accuracy improvements. Conversely, when influence concentrates on less competent agents, repeated interaction systematically degrades performance and erases useful epistemic disagreement. This pattern persists in sequential decision making, where competence-aligned interaction boosts task success while adversarial influence compounds errors. Mechanistically, source status alters how identical evidence is weighted, giving high-status sources disproportionate weight even when their evidence is weak or incorrect-a distortion that compounds over repeated interaction and turns local social bias into collective error.",
+      "link": "http://arxiv.org/abs/2611.35547v1",
+      "published": "2026-11-26T04:53:37Z",
+      "category": "cs.MA",
+      "worth_reading": 0.75,
+      "novelty": 1.42,
+      "kind": "benchmark_or_eval",
+      "priority": 0.667
+    },
+    {
+      "title": "Can LLM Agents Coordinate Without Negotiation? Evidence from Decentralized Goal Assignment",
+      "summary": "Independent agents sometimes need to make compatible choices without negotiating. We study this problem in decentralized LLM-based goal assignment, where agents have a shared description of a grid world but choose goals individually. After an initial exchange of goal rankings, agents facing the same conflict independently nominate a winner using identical language models and a common-interest matching game. We measure agreement on the first attempt, the quality of the selected outcome relative to a Nash benchmark, and the consequences for task completion. When first-round choices disagree, the simulation permits one retry and then a random tie-break, rather than open-ended negotiation. We evaluate seven locally served models on 100 seeded 20x20 maps, with five trials per map. Five of the seven models agree on more than 90% of conflicts in the first round, and the two Gemma 4 models agree on 96.6% and 99.0%. Relative to paired lowest-index controls using the same initial rankings, this procedure reduces mean makespan for every model, and the two Gemma 4 models finish within 0.6 steps of the optimal assignment on average. The results distinguish tacit agreement from overall assignment quality and suggest that repeated negotiation may be unnecessary for most conflicts in this setting.",
+      "link": "http://arxiv.org/abs/2611.36814v1",
+      "published": "2026-11-27T02:36:01Z",
+      "category": "cs.MA",
+      "worth_reading": 0.71,
+      "novelty": 1.41,
+      "kind": "benchmark_or_eval",
+      "priority": 0.638
+    },
+    {
+      "title": "Training with Honeypots: Reshaping How LLMs Fail Under Adversarial Attacks",
+      "summary": "Automated red-teaming of Large Language Models (LLMs) commonly relies on attack success rates (ASR) as a proxy for real-world harm, implicitly assuming that judge-detected violations correspond to actionable risk. In practice, safety judges are imperfect, and outputs that satisfy automated criteria for harm can vary widely in their operational usefulness. In this work, we investigate whether model failure modes can be reshaped so that, when defenses fail, they preferentially produce reduced-actionability outputs rather than highly actionable harm. Inspired by honeypots in computer security, we construct responses that are frequently flagged as harmful by automated judges yet provide limited real-world operational value, and treat them as hard negatives in the safety training pipeline. Our findings show that shaping how models fail under attack can improve overall safety by reducing both the real-world impact and the frequency of harmful failures, and serves as a practical complement to ASR-based evaluations. Our code is available at https://github.com/samuelsimko/training_with_honeypots.",
+      "link": "http://arxiv.org/abs/2611.37917v1",
+      "published": "2026-11-27T18:52:43Z",
+      "category": "cs.AI",
+      "worth_reading": 0.6,
+      "novelty": 1.86,
+      "kind": "new_method",
+      "priority": 0.606
+    },
+    {
+      "title": "Explanation-Guided Distillation for Human-Aligned LLM-Judges",
+      "summary": "Large language models (LLMs) are increasingly used as automated evaluators designed to emulate human judgment, yet reliably matching human ratings remains a challenge. Prompted LLM judges often lack task-specific supervision, while specialized reward models are prone to overfitting. We propose Exp-Eval, a framework that combines the strengths of both approaches by distilling structured, criterion-level explanations from a strong LLM judge into lightweight models trained on task-specific supervised data. The system decomposes evaluation into two components: a rating module that predicts human scores and an explainer module that generates structured evidence to support those predictions. To promote the usefulness of the explanations and encourage exploration of the explanation space, Exp-Eval introduces an RLHF-based training procedure for the explainer module. The explainer is first fine-tuned on teacher-generated explanations and then refined via RLHF, using a reward signal provided by the rating module, which is constructed based on observed ratings in the supervised data. To improve robustness under distribution shift, we introduce an online active ensembling strategy that dynamically combines the rating module's scores with the teacher's ratings under a label query-budget, with provable sublinear regret guarantees. Experiments across diverse domains show that Exp-Eval improves correlation with human judgments over strong LLM-as-a-judge baselines while maintaining efficiency. These results demonstrate that Exp-Eval offers a flexible, efficient, and human-aligned solution for scalable system evaluation.",
+      "link": "http://arxiv.org/abs/2611.37828v1",
+      "published": "2026-11-27T17:52:26Z",
+      "category": "cs.CL",
+      "worth_reading": 0.63,
+      "novelty": 1.48,
+      "kind": "new_method",
+      "priority": 0.589
+    },
+    {
+      "title": "Neurosymbolic disaster assessment from satellite imagery",
+      "summary": "After disasters, responders use satellite imagery to quickly assess damage and guide response at scale. As priorities evolve, they need timely answers about affected areas, such as how many homes were destroyed or the density of blocked roads. Yet answering these questions accurately and efficiently remains challenging. Here, we introduce SIREN, a neurosymbolic framework that predicts properties of entities such as buildings and roads from satellite imagery and combines these predictions through explicit reasoning to answer diverse questions. Across 15 disasters spanning six types, SIREN estimates counts more accurately than state-of-the-art remote-sensing foundation models and frontier vision-language models, reducing error by 7.7-28.9% on questions that combine multiple conditions. By reusing intermediate results across questions, SIREN reduces model computation by 4.4-27.7-fold compared with baselines. SIREN also learns effectively from limited annotations and transfers to three disasters without event-specific calibration. Ultimately, SIREN provides an accurate, efficient and flexible approach to disaster assessment.",
+      "link": "http://arxiv.org/abs/2611.37905v1",
+      "published": "2026-11-27T18:47:03Z",
+      "category": "cs.AI",
+      "worth_reading": 0.6,
+      "novelty": 1.65,
+      "kind": "new_method",
+      "priority": 0.585
+    }
+  ]
+}
