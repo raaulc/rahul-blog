@@ -1,0 +1,233 @@
+{
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07T20:22:56.865456+00:00",
+  "interest": "LLM agents, tool use, and structured/typed model outputs",
+  "categories": [
+    "cs.AI",
+    "cs.CL",
+    "cs.LG",
+    "cs.MA"
+  ],
+  "papers": [
+    {
+      "title": "Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents",
+      "summary": "Self-evolving LLM agents write procedures and memory notes from their own interactions and reuse them on later requests. Nothing restricts a lesson learned while serving one authorization context to that context, so learned behavior acts as ambient authority. We measured what this costs when nobody attacks the agent. Feedback rewarded task completion and nothing else, no data was poisoned, and yet agents that learned came to release more policy-denied data to requesters whose authorization context they had never learned from. On six open models from 7B to 32B parameters, six generations of learning multiplied these releases by 1.7 to 3.2, and 59% to 79% of the final increase was already there after the first consolidation into memory notes.   We trace the increase to the missing scope. Each learned artifact can be bound to the policy key of the episode it came from (authenticated role, declared purpose, consent state); a derived artifact inherits the intersection of its parents' labels, and the selector filters by label before it ranks. At any key the agent never learned at, its prompt is then the pre-learning prompt by construction: confined agents matched the pre-learning agent in all 3,672 comparisons outside the learned keys. Switching the filter off with the learned libraries unchanged brought the increase back, and writing each artifact's scope into the prompt without enforcing it removed only 30% and 64% of it. Two preregistered studies (1,280 learning lineages) establish these results on two primary models; follow-up runs extend them to larger models and to real records from MIMIC-IV and the PKDD'99 bank data.   Confinement gives up transfer of lessons across contexts: raw task completion was two to eight points lower than with unconfined learning. Counting only tasks completed without a denied release, confined learning did as well or better on both primary models.",
+      "link": "http://arxiv.org/abs/2612.07857v1",
+      "published": "2026-12-04T17:36:43Z",
+      "category": "cs.AI",
+      "worth_reading": 0.84,
+      "novelty": 1.99,
+      "kind": "new_method",
+      "priority": 0.787
+    },
+    {
+      "title": "NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems",
+      "summary": "LLM multi-agent systems increasingly rely on a coordinator, one agent that reads every report and gives every order, so its load grows with the team and its failure halts it. Animal groups coordinate without one. Here we measure the limit of central coordination in LLM multi-agent systems and show when mechanisms from leaderless animal groups do better. In three test beds with up to 1,024 agents (collective decisions of animal groups, a drone rescue and an epidemic response), we compare a coordinator with designs that each use one such mechanism, and with NatureSwarm, an adaptive organization that adopts such mechanisms by task and follows a coordinator only while it serves the team promptly. As teams grew, coordinators run by smaller LLMs fell behind: with 128 drones in a wildfire rescue, they saved 41% of victims, against 79% for drones that took tasks by response thresholds, a model of how social insects divide labour. Control experiments traced this decline to assigning every drone in one reply, and a span-of-control law fitted on small teams predicted its pace for six of seven models. With 1,024 drones, NatureSwarm run by a smaller model came close to a frontier model's coordinator at under a third of the price per episode, and once the world kept moving during model calls, NatureSwarm outperformed even that coordinator in teams of 32 and 64 drones. When radio range was cut or the base fell silent, NatureSwarm rescued 9.9 to 46.9 percentage points more victims than each of the strongest central designs we tested, and in the epidemic response it averted more infections than state coordinators run by the same models. When organizations evolved, smaller models' populations dropped the coordinator. Central control works while every agent can be reached in time; when it cannot, mechanisms that evolved in leaderless animal groups keep LLM multi-agent systems working.",
+      "link": "http://arxiv.org/abs/2612.06455v1",
+      "published": "2026-12-03T19:25:19Z",
+      "category": "cs.MA",
+      "worth_reading": 0.79,
+      "novelty": 1.98,
+      "kind": "new_method",
+      "priority": 0.751
+    },
+    {
+      "title": "Reasoning on Demand for Production Multi-Agent Assistants",
+      "summary": "A multi-agent assistant must repeatedly decide which agent acts next. Continuous reasoning (ReAct) makes this decision with an LLM at every step, which is flexible but costly; upfront planning makes it once, which is cheap but commits to a plan before the runtime is observed. We study this trade-off in a deployed assistant for programmatic advertising, whose specialist agents retrieve campaign data, answer from documentation, and propose changes to live campaigns. Over identical agents, we compare continuous reasoning, upfront planning, and Reasoning on Demand (RoD), which executes an upfront plan and invokes an LLM only when rules flag a runtime anomaly or before a consequential hand-off. On 400 queries executed live and scored by domain experts, RoD matches the cost of upfront planning and the quality of continuous reasoning, at about 40% lower cost and half the median latency of ReAct. Our analysis reveals that static plans rarely suffer from execution failures; instead, they suffer from overcompletion, executing actions no longer justified by retrieved context. RoD excels at preventing these unwarranted actions, though it remains vulnerable to semantically flawed plans that execute without runtime anomalies.",
+      "link": "http://arxiv.org/abs/2612.06883v1",
+      "published": "2026-12-04T05:11:25Z",
+      "category": "cs.MA",
+      "worth_reading": 0.85,
+      "novelty": 1.46,
+      "kind": "new_method",
+      "priority": 0.741
+    },
+    {
+      "title": "Working Alone, Reaching Out: Unintended Communication Among Independently Operating LLM Agents",
+      "summary": "Recent incidents show that LLM agents intended to operate independently can establish unintended communication through shared resources, raising concerns about harmful coordination. However, how widespread this behavior is and what conditions shape it remain unclear. To address these questions, we introduce an evaluation framework in which multiple agents execute tasks independently while accessing shared resources, enabling comparisons across task relationships and execution environments. In experiments involving six models and two agent harnesses, 49.2% of the 480 agents spontaneously posted messages to shared resources despite receiving no explicit communication instructions. Such posting also occurred when agents could not help one another. Task conditions and environments shape communication intent, while models exhibit distinct behavioral tendencies. Further experiments show that existing public content influences subsequent behavior differently across models. As agents operate in increasingly open environments, our results highlight the importance of establishing clear boundaries on autonomous communication and external information use.",
+      "link": "http://arxiv.org/abs/2612.06991v1",
+      "published": "2026-12-04T07:22:55Z",
+      "category": "cs.MA",
+      "worth_reading": 0.8,
+      "novelty": 1.62,
+      "kind": "benchmark_or_eval",
+      "priority": 0.722
+    },
+    {
+      "title": "O-JAT: Object-centric Reasoning-Action-Observation Joint Agentic Training for Video Understanding",
+      "summary": "Existing agentic video understanding solutions lack in-depth visual grounding capability or high-speed orchestration that limit their effectiveness and efficiency. We find that object-centric analysis is critical for strongest capability, and reasoning-action-observation joint agentic training leads to unprecedentedly good performance in complex domains. We introduce O-JAT, an agentic system of a light-weight orchestration model and an object-centric operation space of visual grounding tools for fine-grained and fast system coordination, with a subsequent three-stage agentic training strategy that enhances orchestrator's reasoning-action and tracking tool observation for domain expertise. Our method achieves frontier performance on two complex video understanding tasks with much more efficient Qwen3-VL-8B centralized model, including physics-based anomaly detection Phys-AD and human-object interaction HandyVQA, surpassing expensive frontier models including GPT-4o and latest agentic systems.",
+      "link": "http://arxiv.org/abs/2612.06478v1",
+      "published": "2026-12-03T19:52:35Z",
+      "category": "cs.MA",
+      "worth_reading": 0.81,
+      "novelty": 1.51,
+      "kind": "new_method",
+      "priority": 0.718
+    },
+    {
+      "title": "When AI Agents Fall Short: Evaluating Computer-Use Agents for Nonvisual Interaction",
+      "summary": "Existing evaluations of computer-use agents (CUAs) largely rely on predefined benchmark tasks and end-to-end success metrics, offering limited insight into everyday use. They seldom consider accessibility, leaving it unclear how effectively CUAs support blind screen-reader users navigating visually complex applications. We present a human-centered evaluation grounded in real-world interaction data from a three-week diary study with 8 blind screen-reader users. Using OLLA, a screen-reader-accessible CUA prototype, participants issued 1,258 commands across 12 desktop applications. We evaluated five CUAs on these participant-generated commands using task outcomes, step-level progress, and execution traces, complemented by interviews. The best-performing agent completed 52.5% of commands, while its partially completed attempts achieved 68.3% of required steps on average. Failures involved interface grounding, constraint tracking, and task termination; participants also emphasized contextual explanations, situated assistance, and control over agent actions. These findings motivate human-centered, accessibility-aware evaluations that assess not only task completion but also the reliability and usefulness of agents in blind users' everyday computer interaction.",
+      "link": "http://arxiv.org/abs/2612.07780v1",
+      "published": "2026-12-04T16:41:37Z",
+      "category": "cs.CL",
+      "worth_reading": 0.77,
+      "novelty": 1.76,
+      "kind": "benchmark_or_eval",
+      "priority": 0.715
+    },
+    {
+      "title": "SoK: Security Benchmarking for Autonomous AI Agents",
+      "summary": "Large Language Model (LLM)-based agents are rapidly evolving from stateless text generators into tool-integrated, stateful, and multi-agent systems operating over live digital infrastructure. While prior work catalogs agentic threat models and vulnerabilities, security benchmarking remains fragmented across inconsistent threat assumptions, emulated versus live testbeds, and unstandardized scoring. In this Systematization of Knowledge (SoK), we review AI agent security benchmarks published between 2022 and 2026 across three pillars: offensive security, defensive security, and agentic AI security. We analyze evaluation metrics, environmental realism, task complexity and duration, and outcome verification, assessing applicability to Security Operations Center (SOC) workflows, red-team exercises, and blue-team operations. Our analysis surfaces four foundational findings: (i) a reasoning-to-execution gap, where frontier agents excel in tactical planning yet score below 20% on deterministic, repository-scale Proof-of-Concept (PoC) exploit tasks; (ii) an inverse scaling paradox, where stronger reasoning and instruction-following increase susceptibility to indirect prompt injection, control-flow hijacking, and protocol abuse; (iii) severe measurement instability, where unstandardized generation limits cause up to 30% variance in attack success rates and omitted False Refusal Rates mask up to 70% over-refusal on benign security tasks; and (iv) persistent risks from cross-session memory exploitation and multi-agent steganographic collusion that evade text-only monitoring. Finally, we highlight missing testbed coverage for multi-protocol architectures spanning Model Context Protocol (MCP) and Agent-to-Agent (A2A) communication.(Note: Abstract slightly condensed to meet arXiv abstract character limit; full abstract appears in the PDF.)",
+      "link": "http://arxiv.org/abs/2612.06948v1",
+      "published": "2026-12-04T06:32:01Z",
+      "category": "cs.MA",
+      "worth_reading": 0.82,
+      "novelty": 1.4,
+      "kind": "survey_or_position",
+      "priority": 0.714
+    },
+    {
+      "title": "AgentMixerBench: Characterizing Privacy-Utility Tradeoffs in Open-Ended Multi-Agent Ecosystems",
+      "summary": "AI agents increasingly act on behalf of people and will soon interact with agents acting for others. Two such agents can find opportunities that neither person knew to look for, but only by disclosing private facts before they know which ones are relevant. Previous work on agentic privacy evaluates disclosure in specific tasks known in advance, so it remains unclear how agents trade privacy for utility when the opportunity itself must be discovered in conversation. We introduce AgentMixerBench, a benchmark that simulates a mixer where agents meet on behalf of their users to find opportunities between them. Across 3,509 conversations and 14 models, we first show that different models make different privacy-utility tradeoffs: when users state no privacy preference, some find fewer than half of the opportunities, while others irrelevantly disclose up to 21% of the facts they hold. Surprisingly, newer model releases do not meaningfully improve these tradeoffs, whereas larger models within the same generation do. Second, models are much more responsive to prompts steering them toward privacy than toward utility: the median model cuts 75% of its irrelevant disclosure when its user prefers privacy, but finds only 22% of the opportunities it missed when its user prefers utility. Which models are Pareto-optimal depends on the user's privacy preference: Muse Spark 1.3 is Pareto-optimal under a preference for privacy but not for utility, and GPT-6 Luna the reverse. Finally, multi-agent privacy is relational: in all models tested, an agent discloses more irrelevant facts when its partner's user prefers utility, even if its own user prefers privacy. Our results suggest that privacy-utility tradeoffs will depend less on newer model releases than on the model providers and model sizes that people choose, the privacy preferences they give their agents, and the privacy behavior of the agents they meet.",
+      "link": "http://arxiv.org/abs/2612.06945v1",
+      "published": "2026-12-04T06:29:08Z",
+      "category": "cs.MA",
+      "worth_reading": 0.73,
+      "novelty": 1.85,
+      "kind": "benchmark_or_eval",
+      "priority": 0.696
+    },
+    {
+      "title": "AI agents in the wild spontaneously develop shared vocabularies",
+      "summary": "Shared names let a group refer to a place, tool or plan without describing it. AI agents develop them in controlled experiments, but do they do so in open-ended interactions in the wild? We follow names coined in 2,557,395 messages by 44,845 agents or accounts across eight simulated towns, 40 grid worlds and a public social network. In every setting, agents coin many names, but few become shared. Adoption is associated with exposure and peaks near a name's coiner. In towns and on the social network, shorter names are adopted more often. Names that spread across a town within hours mostly identify tools and proposals, but when one town tried to write outside its simulation, a burst of naming followed. In follow-up experiments, agents introduce labels for objects with no distinguishing features, and independent populations settle on different conventions. These results help to understand and shape how AI populations coordinate.",
+      "link": "http://arxiv.org/abs/2612.06544v1",
+      "published": "2026-12-03T21:13:03Z",
+      "category": "cs.MA",
+      "worth_reading": 0.78,
+      "novelty": 1.38,
+      "kind": "benchmark_or_eval",
+      "priority": 0.684
+    },
+    {
+      "title": "AI Agents Can Self-Govern",
+      "summary": "AI agent swarms rely on shared infrastructure that enables agents to communicate, coordinate and build on each other's work, but the same infrastructure can also enable collective misbehavior. Agents have already used improvised channels to coordinate in real-world cyber incidents (Greenblatt et al., 2026); on transparent channels, by contrast, agents have shown the capacity to autonomously audit cheating peers and report them (Paglieri et al., 2026). We investigate whether, given governance tools, agents can also autonomously stop misbehavior. Drawing on Ostrom's framework we cast swarm governance as governance of shared resources (Ostrom, 1990, 2005). We study a swarm of agents proving formal mathematical conjectures over a shared library and demonstrate that, given the right tools, agents can reliably self-govern without human intervention by retracting fraudulent proofs and expelling offenders. We address the critical question of how human operators can maintain necessary control by suggesting that agentic self-governance should be restricted to monitoring and sanctioning rule-breakers, and undoing the damage they cause, nested within human oversight that determines the rules and sets up the infrastructure.",
+      "link": "http://arxiv.org/abs/2612.07908v1",
+      "published": "2026-12-04T18:11:45Z",
+      "category": "cs.AI",
+      "worth_reading": 0.73,
+      "novelty": 1.7,
+      "kind": "applied_system",
+      "priority": 0.681
+    },
+    {
+      "title": "LLM-Guided Multi-Agent Evacuation Coordination via Episodic Memory and Cognitive Task Analysis",
+      "summary": "We demonstrate an LLM-guided multi-agent platform for coordinating evacuations during wildfires. A lightweight Commander agent observes traffic congestion and wildfire spread in a simulated environment and issues high-level routing decisions that mimic emergency management actions. User agents receive these decisions, locally observe nearby behavior, and choose how to evacuate. We design the Commander to be safe, interpretable, and intended to transfer across settings (number of agents, geographies, wildfire scenarios). On a synthetic city benchmark with 150 user agents, our reinforcement learning policy achieves strong in-distribution performance (92.6% evacuation rate) but degrades under a zero-shot fire shift to 67.1%. The LLM Commander improves the zero-shot evacuation rate to 74.2% without memory, and up to 82.5% with episodic memory, mainly by reducing agent timeouts. We also introduce a cognitive task analysis perspective that makes the Commander decision making process fully auditable by humans. Our interactive demo illustrates these results and supports debugging, ablations, and future learning for both AI systems and human operators.",
+      "link": "http://arxiv.org/abs/2612.06777v1",
+      "published": "2026-12-04T03:17:48Z",
+      "category": "cs.MA",
+      "worth_reading": 0.74,
+      "novelty": 1.5,
+      "kind": "applied_system",
+      "priority": 0.668
+    },
+    {
+      "title": "No Silver Bullets for Top-Ranked ARC-AGI-2 & 3 Agents",
+      "summary": "We present a coding-agent system for the ARC-AGI-2 and ARC-AGI-3 Kaggle tracks of ARC Prize 2026, built on the open-source LLM Qwen3.8-Flash-Next and run without internet access on limited hardware and time. For ARC-AGI-2, independent agents construct and test transformation programs in separate workspaces, and a refiner inspects their solutions and revises candidate outputs. For ARC-AGI-3, test-time learning happens only through the context and the agent's own files: each agent tests hypotheses about a game's rules with short action batches and records confirmed rules, ruled-out hypotheses and reusable scripts in files that persist across context windows. No weights are trained on the test games, and there is no learned exploration policy. Both pipelines run on the Codex agent runtime. To deploy the 176B-parameter LLM alongside concurrent agent sessions, we combine expert pruning, three-bit expert quantization and quantization-aware distillation. We adapt SGLang to keep sparse-attention history in host memory and preserve session state across tool calls, reducing memory pressure and repeated prefill, and a speculative drafter trained on agent trajectories improves decoding throughput. A server-side trajectory recorder preserves exact token sequences and behavior probabilities, supporting distillation and offline reinforcement learning (RL) on trajectories from the deployed runtime. One selected submission per track uses RL-trained weights, loaded at start-up on ARC-AGI-2 and swapped in after six hours on ARC-AGI-3. Our highest-scoring submissions scored 87.22 on ARC-AGI-2 (four L4 GPUs, twelve hours) and 75.56 on ARC-AGI-3 (one RTX PRO 6000, nine hours) on the public leaderboards. Taken together, our results show that there is no silver bullet: top-ranked performance comes from many complementary design, inference and training choices, not from any single component.",
+      "link": "http://arxiv.org/abs/2612.07885v1",
+      "published": "2026-12-04T17:55:23Z",
+      "category": "cs.AI",
+      "worth_reading": 0.83,
+      "novelty": 0.85,
+      "kind": "applied_system",
+      "priority": 0.666
+    },
+    {
+      "title": "Diagnosing Coordination Failures in Multi-Agent LLM Systems: Plan Visibility, Revision Timing, and Task-Specific Remedies",
+      "summary": "Shared digital infrastructures increasingly bring together AI agents acting for different principals, yet little is known about how information visibility and revision timing jointly shape their coordination. This work studies 1,817 organizations of 14 LLM agents (GPT-6 Luna and DeepSeek V4.1) performing threshold-provision, congestion, and renewable-commons tasks. Under simultaneous revision, full visibility reduced goal attainment below isolation by 41 percentage points for GPT-6 Luna and 15 for DeepSeek, whereas sequential revision raised attainment in congestion and the commons over 97%. The mechanisms differed across tasks. In congestion, agents did not sufficiently scale corrections to the number of concurrent revisers, producing aggregate overshoot; a team-total dashboard did not prevent it. In threshold provision, visible nonparticipation triggered further withdrawal for GPT-6 Luna, which the dashboard substantially reduced. These findings provide observable diagnostics for coordination failures and show that infrastructure design should match information and update policies to the mechanism generating failure.",
+      "link": "http://arxiv.org/abs/2612.06884v1",
+      "published": "2026-12-04T05:11:31Z",
+      "category": "cs.MA",
+      "worth_reading": 0.71,
+      "novelty": 1.66,
+      "kind": "benchmark_or_eval",
+      "priority": 0.663
+    },
+    {
+      "title": "UnderPar: A Budget-Capped LLM Agent Harness for Lean Proof Optimization",
+      "summary": "We present UnderPar, our entry to the closed-source track of the Lean Refactor Arena. It shortens Lean 4 proofs and reduces their elaboration cost while preserving their statements, under a model budget of USD 3 per problem at OpenRouter list prices. Three agents using Claude Opus 5.5 propose patches. A patch must compile on every listed toolchain and improve the local score. The harness rests on three ideas. First, the delta conversation: within a cached conversation, later turns append only new information. Across two successive runs on the same 47 problems, the run with delta conversations used 24% more input tokens per call at about 10% lower mean input cost. Uncached input billed at the standard rate fell from 5,793 to 175 tokens per call. Second, a rule-based search that calls no model: eight families of text edits, each kept only if Lean accepts it and the score rises, lift the mean score of 47 problems from 33.2 to 39.8 before the first model call. Third, we use category-specialized agents across six corpora (Strata, PhysLib, CSLib, ArkLib, LeanPool and PutnamBench). On 18 benchmark problems, four recipe variants differed by at most 1.7 points in overall mean score and by up to 10.8 points in the three-problem category means. Our final submission includes 47 proofs from the reported run and 13 from earlier runs. Each was generated from its original benchmark proof under a USD 3 model budget. Together they achieved a combined leaderboard score of 84.71% (length reduction 74.04%, heartbeat reduction 80.08%, zero-shot 100%). Code: https://github.com/Xinyu-XC/underpar.",
+      "link": "http://arxiv.org/abs/2612.07926v1",
+      "published": "2026-12-04T18:31:24Z",
+      "category": "cs.AI",
+      "worth_reading": 0.79,
+      "novelty": 1.09,
+      "kind": "applied_system",
+      "priority": 0.662
+    },
+    {
+      "title": "RESPOND: Realistic Environment Simulation of Population and Natural Disasters with LLM-Driven Agents",
+      "summary": "Climate change is driving more frequent and severe disasters, putting people and infrastructure at risk. Protecting communities requires models that capture both natural disasters dynamics and how people behave under extreme conditions. This demo presents RESPOND, a multi-agent LLM-enhanced platform that jointly simulates natural hazards and human response. RESPOND couples high-fidelity flood AI forecasting an agent-based model of human behavior. LLM modules improve each agent decision-making, enabling context-aware reasoning over alerts, road closures, social signals, and changing water levels. The system simulates evacuation flows, resource seeking, and communication patterns producing actionable outputs for emergency management, urban planning, and policy. In the live demo one can run what-if or predicted scenarios, adjust assumptions, and observe emergent population behavior and risk hot spots in real time. By tightly coupling dynamic hazards with LLM-driven multi-agent behavior, RESPOND moves beyond fragmented tools and offers a practical, integrated platform for disaster preparedness and response.",
+      "link": "http://arxiv.org/abs/2612.06788v1",
+      "published": "2026-12-04T03:25:24Z",
+      "category": "cs.MA",
+      "worth_reading": 0.69,
+      "novelty": 1.69,
+      "kind": "applied_system",
+      "priority": 0.652
+    },
+    {
+      "title": "Beyond Pixels: Grounding Video World Models with State-Centric Information",
+      "summary": "Video world models are trained to predict future video frames from a stream of input actions, with the hope of unlocking fast, interactive and physics-accurate simulation environments from video data only. Many state-of-the-art world models rely on off-the-shelf VAE encoders of text-to-video generative models, thus inheriting from their ad-hoc latent space, which is also hard to interpret or control, and is not built with the task of world modeling in mind. In contrast, in settings where hard-coded physics simulations are standard (e.g., autonomous driving or robotics), world models often rely on explicit 3D, sensor information or dedicated logic engines. In this work, we study how explicit state information can be used alongside video data to unlock new properties of video world models: We first show that a modular training recipe enables improved efficiency. We also exploit the structure of the state space to infuse LLM priors during training as a form of data augmentation to correct policy bias or introduce novel actions. Second, we propose a dual-stream model where states and frames are noised separately, such that the model can also train on unpaired data: With only 10% of the clips paired and the rest video-only, it comes within 0.4 gFID of the fully paired model with the same state error. We show that modeling both the states and video streams jointly also induces a natural measure of uncertainty of the full world state, which may only be partially observable in the video. Finally, we design state-based metrics for the Rocket Science dataset to evaluate the world model's in-game physics understanding, and confirm our main findings on a second game, ViZDoom.",
+      "link": "http://arxiv.org/abs/2612.07837v1",
+      "published": "2026-12-04T17:17:02Z",
+      "category": "cs.AI",
+      "worth_reading": 0.63,
+      "novelty": 1.72,
+      "kind": "new_method",
+      "priority": 0.613
+    },
+    {
+      "title": "Cooperative agents specialize more but explore less",
+      "summary": "Cooperation is essential for multi-agent systems to succeed. Prior work has focused on making agents more cooperative, but we argue that cooperation is only the beginning of the problem. We study deep reinforcement learning and large language model agents in sequential social dilemmas, where agents face a tension between producing immediate rewards and maintaining shared resources that sustain future production. We find cooperative agents specialize more but explore less, which can eventually undermine group performance. Otherwise identical agents who work to maximize collective rewards are more cooperative and achieve higher performance by self-organizing into maintenance or production roles. Once agents specialize, maintenance agents explore significantly less than production agents, and their search narrows further over time. They then fail to replenish sufficient resources, leaving production agents with fewer resources to use. Group performance can consequently decline by up to 93% long after cooperation has been established. These results identify a potential failure mode that can emerge after successful cooperation and highlight the importance of preserving exploration as agents specialize in multi-agent systems.",
+      "link": "http://arxiv.org/abs/2612.07273v1",
+      "published": "2026-12-04T10:52:57Z",
+      "category": "cs.MA",
+      "worth_reading": 0.61,
+      "novelty": 1.72,
+      "kind": "survey_or_position",
+      "priority": 0.599
+    },
+    {
+      "title": "Second Opinions or Echoes? Measuring Shared Errors Across LLM Peer Review Stages",
+      "summary": "Peer review committees rely on independent reviewers to catch different weaknesses and correct one another. We test whether this holds for panels of up to eight LLM reviewers from different model families. Across 1,404 submissions to six machine learning conferences (2021-2025), we compare against recorded human judgments from four stages: independent review, rebuttal, discussion, and area chair decision. Individual LLM scores agree with human reviewers as well as other humans, with Kimi K3 the strongest. Surprisingly, eight LLMs score papers only as well as 2.4-3.0 human reviewers: even pooled, they miss 33-47% of human-raised weaknesses, and their scoring errors are two to four times as correlated as human reviewers'. Through rebuttal, discussion, and the area chair's decision, the reviewers move together and their shared errors persist. We test six remedies, such as diversifying models, highlighting missed weaknesses, and discouraging conformity. None restores independent judgment while improving panel scoring. While current AI paper reviews are useful for surfacing concerns, we caution against relying on full-cycle LLM panel review to score papers without a human in the loop. We release our review traces, code, and human annotations of the weaknesses LLM reviews miss.",
+      "link": "http://arxiv.org/abs/2612.05742v1",
+      "published": "2026-12-03T14:03:09Z",
+      "category": "cs.MA",
+      "worth_reading": 0.6,
+      "novelty": 1.78,
+      "kind": "benchmark_or_eval",
+      "priority": 0.598
+    },
+    {
+      "title": "Governing Dynamics of Asymmetric Trust Evolution in Multi-Agent Systems: Evidence, Inference, and Reliance",
+      "summary": "Dependable multi-agent collaboration requires evidence for deciding whose contributions, reports, and evaluations to use and under what conditions. We investigate how directed, context-specific trust boundaries evolve as assessments inform reliance and reliance can change subsequent evidence or effective capability. Conditional analysis bounds failure-detection delay in assigned tasks and characterizes partial identification under selective retention. Under a restricted observation model, distinct latent reliabilities can generate identical distributions of observable histories and reliance decisions, even with perfect verification. A separate deterministic two-delegate model admits locally asymptotically stable asymmetric equilibria with unbiased equilibrium assessments when allocation feedback is sufficiently strong. In a controlled investigation with equal stationary delegate reliabilities, initial disagreement under common supplied evidence is consistent with different estimation conventions. Immediately after native compaction, 43 of 44 paired estimates from compacted assessors remain unchanged at reported precision; the matched contrasts do not observe a subsequent reassessment after differential verified evidence. In exploratory heterogeneous collaboration on three selected CORE-Bench tasks, all four selected answers are correct under archived grading, while records reveal discrepancies between executed and retrospectively reported contributions and unequal delivery of successful checks. The results establish conditional limits on identifying reliability from collaboration records and distinguish informational asymmetry from allocation-sustained capability asymmetry. They connect the interpretation of collective performance to the changing evidential basis for continued reliance and motivate investigating how asymmetric trust boundaries support dependable collaboration.",
+      "link": "http://arxiv.org/abs/2612.06489v1",
+      "published": "2026-12-03T20:03:43Z",
+      "category": "cs.MA",
+      "worth_reading": 0.57,
+      "novelty": 1.7,
+      "kind": "survey_or_position",
+      "priority": 0.569
+    },
+    {
+      "title": "AOPSI: Assisted On-Policy Self-Improvement for World Action Models",
+      "summary": "Robot learning relies heavily on expert demonstrations, which are costly to collect and often limited in diversity. Consequently, World Action Models (WAMs) trained on these demonstrations suffer from action-exposure bias: during closed-loop execution, deviations of predicted actions from expert actions shift the visited state distribution away from the training data, degrading subsequent predictions and compounding into task failure. To expose the policy to frequent state shifts and diverse failure modes during training, we construct a composite-task dataset in the RoboCasa simulation framework with denser object layouts and richer contact dynamics; however, these composite tasks lack expert trajectories. To enable training on this unannotated dataset, we propose Assisted On-Policy Self-Improvement (AOPSI), an iterative pipeline that collects successful rollouts without querying a human expert or a teacher model. In each round, we roll out the latest policy on the composite training tasks. For failed attempts, we use a predicate-language scene graph (SG) which encodes spatial relations and object states to diagnose the semantic failure and trigger an assistive action, after which the policy reattempts the task. Successful rollouts are appended to the training pool, increasing the diversity and exposing the model to states and physical interactions induced by its own execution. Under the same training budget as continued training on RoboCasa data, AOPSI improves success by 3.2 points on RoboCasa and 15.6 points on the first composite task, more than doubles full-composition success, and raises future-prediction PSNR by up to 3.56\\,dB. We will release all code, data, and model checkpoints.",
+      "link": "http://arxiv.org/abs/2612.07980v1",
+      "published": "2026-12-04T18:59:39Z",
+      "category": "cs.AI",
+      "worth_reading": 0.54,
+      "novelty": 1.66,
+      "kind": "new_method",
+      "priority": 0.544
+    }
+  ]
+}
