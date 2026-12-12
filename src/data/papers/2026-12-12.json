@@ -1,6 +1,6 @@
 {
   "date": "2026-12-12",
-  "generated_at": "2026-12-12T00:00:34.172124+00:00",
+  "generated_at": "2026-12-12T22:51:03.149157+00:00",
   "interest": "LLM agents, tool use, and structured/typed model outputs",
   "categories": [
     "cs.AI",
@@ -27,9 +27,9 @@
       "published": "2026-12-09T16:37:57Z",
       "category": "cs.MA",
       "worth_reading": 0.82,
-      "novelty": 1.94,
+      "novelty": 1.95,
       "kind": "benchmark_or_eval",
-      "priority": 0.768
+      "priority": 0.769
     },
     {
       "title": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
@@ -38,20 +38,9 @@
       "published": "2026-12-10T18:58:45Z",
       "category": "cs.AI",
       "worth_reading": 0.8,
-      "novelty": 2.04,
+      "novelty": 2.03,
       "kind": "new_method",
-      "priority": 0.764
-    },
-    {
-      "title": "Portable Units of Knowledge for Framework-Free Scientific Agent Systems",
-      "summary": "Building scientific multi-agent systems has traditionally required two kinds of effort: developing the underlying scientific and technical capabilities (tools, workflow knowledge, procedures) and hand-engineering the orchestration logic to coordinate agents around them. We argue the second is no longer necessary. Modern coding agents remove the need for a hand-built, domain-specific orchestration layer by providing planning, tool selection, error recovery, and session management natively. However, they do not supply the domain-specific knowledge, both the scientific context and the task-specific capabilities a problem requires. We present Portable Units of Knowledge (PUKs) to bridge this gap: a framework-agnostic, directly invocable packaging of the knowledge an agent needs to carry out a scientific task. We argue that building PUKs, rather than the orchestration around them, is where development effort should now be focused and demonstrate this in two parts. First, we extract PUKs from four existing multi-agent scientific systems (three in atomistic simulation, one in autonomous synchrotron-beamline operation) and expose them directly to a single coding agent; without the original orchestration, reproduced experiments match the originals. Second, we investigate how much human supervision is needed to construct PUKs from scratch. Using a molecular-dynamics study as a test case, we have a coding agent build PUKs under progressively less supervision and use them to reproduce a target simulation. We report the tradeoffs between human effort, fidelity of constructed PUKs to the reference procedure, and quality of the reproduced results. More broadly, our results suggest that coding agents can help capture scientific knowledge from existing research materials with limited human supervision, and that packaging this knowledge as PUKs enables its reuse across different agent systems.",
-      "link": "http://arxiv.org/abs/2612.15769v1",
-      "published": "2026-12-09T20:43:40Z",
-      "category": "cs.MA",
-      "worth_reading": 0.81,
-      "novelty": 1.95,
-      "kind": "new_method",
-      "priority": 0.762
+      "priority": 0.763
     },
     {
       "title": "Typed Plans, Lightweight Judges: Rethinking Representation and Verification in Tool-Calling Agents",
@@ -59,10 +48,10 @@
       "link": "http://arxiv.org/abs/2612.17231v1",
       "published": "2026-12-10T18:13:41Z",
       "category": "cs.MA",
-      "worth_reading": 0.86,
-      "novelty": 1.49,
+      "worth_reading": 0.87,
+      "novelty": 1.52,
       "kind": "new_method",
-      "priority": 0.751
+      "priority": 0.761
     },
     {
       "title": "Retaining Truth while Correcting Errors: Pareto-Frontier Communication Topologies for LLM-Based Multi-Agent Systems",
@@ -70,10 +59,32 @@
       "link": "http://arxiv.org/abs/2612.16188v1",
       "published": "2026-12-10T06:10:08Z",
       "category": "cs.MA",
-      "worth_reading": 0.8,
-      "novelty": 1.91,
+      "worth_reading": 0.81,
+      "novelty": 1.9,
       "kind": "new_method",
-      "priority": 0.751
+      "priority": 0.757
+    },
+    {
+      "title": "Portable Units of Knowledge for Framework-Free Scientific Agent Systems",
+      "summary": "Building scientific multi-agent systems has traditionally required two kinds of effort: developing the underlying scientific and technical capabilities (tools, workflow knowledge, procedures) and hand-engineering the orchestration logic to coordinate agents around them. We argue the second is no longer necessary. Modern coding agents remove the need for a hand-built, domain-specific orchestration layer by providing planning, tool selection, error recovery, and session management natively. However, they do not supply the domain-specific knowledge, both the scientific context and the task-specific capabilities a problem requires. We present Portable Units of Knowledge (PUKs) to bridge this gap: a framework-agnostic, directly invocable packaging of the knowledge an agent needs to carry out a scientific task. We argue that building PUKs, rather than the orchestration around them, is where development effort should now be focused and demonstrate this in two parts. First, we extract PUKs from four existing multi-agent scientific systems (three in atomistic simulation, one in autonomous synchrotron-beamline operation) and expose them directly to a single coding agent; without the original orchestration, reproduced experiments match the originals. Second, we investigate how much human supervision is needed to construct PUKs from scratch. Using a molecular-dynamics study as a test case, we have a coding agent build PUKs under progressively less supervision and use them to reproduce a target simulation. We report the tradeoffs between human effort, fidelity of constructed PUKs to the reference procedure, and quality of the reproduced results. More broadly, our results suggest that coding agents can help capture scientific knowledge from existing research materials with limited human supervision, and that packaging this knowledge as PUKs enables its reuse across different agent systems.",
+      "link": "http://arxiv.org/abs/2612.15769v1",
+      "published": "2026-12-09T20:43:40Z",
+      "category": "cs.MA",
+      "worth_reading": 0.8,
+      "novelty": 1.96,
+      "kind": "new_method",
+      "priority": 0.756
+    },
+    {
+      "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
+      "summary": "AI systems are becoming increasingly capable of building their successors, turning recursive self-improvement (RSI) from an idea into a measurable capability. However, most existing benchmarks on RSI cover only limited settings with a focus on small models and limited GPU access. We introduce Mini-Frontier-Lab (MFL), a benchmark that emulates the development loop of frontier models. Our benchmark consists of 29 long-horizon, open-ended research tasks on large-scale architectures, realistic LLM training stacks and an 8-GPU node. Key to the realism and difficulty of the benchmark is \\emph{chain-of-environments}, where an agent carries its deliverable from one task into the next, an evaluation setup that mirrors the full R\\&D cycle of frontier models. For instance, in the ``full-loop'' setting, we take 5 of the 29 tasks, on pre-training, mid-training, SFT, RL and RLHF, and evaluate an agent in building an LLM from scratch. We complement each open-ended task with a frontier bar: a level of performance, set by human experts, that an agent must reach to solve the task. We find our benchmark extremely difficult for current models: across 8 frontier models, the best can reach the bar at a rate of 3.4\\% (pass@1). Overall, our benchmark suggests a meaningful gap between current AI capabilities and full RSI.",
+      "link": "http://arxiv.org/abs/2612.17333v1",
+      "published": "2026-12-10T18:59:30Z",
+      "category": "cs.AI",
+      "worth_reading": 0.82,
+      "novelty": 1.79,
+      "kind": "benchmark_or_eval",
+      "priority": 0.753
     },
     {
       "title": "Agentic Video Motion Editing with Point Tracks",
@@ -87,26 +98,15 @@
       "priority": 0.749
     },
     {
-      "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
-      "summary": "AI systems are becoming increasingly capable of building their successors, turning recursive self-improvement (RSI) from an idea into a measurable capability. However, most existing benchmarks on RSI cover only limited settings with a focus on small models and limited GPU access. We introduce Mini-Frontier-Lab (MFL), a benchmark that emulates the development loop of frontier models. Our benchmark consists of 29 long-horizon, open-ended research tasks on large-scale architectures, realistic LLM training stacks and an 8-GPU node. Key to the realism and difficulty of the benchmark is \\emph{chain-of-environments}, where an agent carries its deliverable from one task into the next, an evaluation setup that mirrors the full R\\&D cycle of frontier models. For instance, in the ``full-loop'' setting, we take 5 of the 29 tasks, on pre-training, mid-training, SFT, RL and RLHF, and evaluate an agent in building an LLM from scratch. We complement each open-ended task with a frontier bar: a level of performance, set by human experts, that an agent must reach to solve the task. We find our benchmark extremely difficult for current models: across 8 frontier models, the best can reach the bar at a rate of 3.4\\% (pass@1). Overall, our benchmark suggests a meaningful gap between current AI capabilities and full RSI.",
-      "link": "http://arxiv.org/abs/2612.17333v1",
-      "published": "2026-12-10T18:59:30Z",
-      "category": "cs.AI",
-      "worth_reading": 0.81,
-      "novelty": 1.79,
-      "kind": "benchmark_or_eval",
-      "priority": 0.746
-    },
-    {
       "title": "When Agent Responses Shape What Follows: Safety in a Deployed AI Teammate",
       "summary": "Safety evaluation typically asks whether an AI system responds safely to a harmful user input. For agents that interact with users over many turns, a response can also shape the interaction that follows. We study this problem in a language-model-based, voice-enabled AI teammate deployed in a commercial multiplayer game. Auditing Korean and English interactions from the live service, we find that the main gap in the deployed safety specification was not a missing category of harmful content, but how the agent participated in the interaction: it sometimes repeated unsafe speech, accepted problematic relational roles, or made commitments that later resurfaced in ordinary gameplay. We revise the specification accordingly and evaluate whether models can continue safely from reconstructed production histories. When the agent has maintained the safety boundary, increasing user pressure has relatively little effect on harmless-response rates. In contrast, safety degrades sharply as earlier agent failures make up more of the history, even for capable models given the revised specification, and even when those failures are the model's own. A further test suggests that redacting such failures from the history can help. Long-horizon safety thus depends not only on responding safely to the current user, but also on the interaction state an agent's own behavior helps create.",
       "link": "http://arxiv.org/abs/2612.17122v1",
       "published": "2026-12-10T17:09:26Z",
       "category": "cs.CL",
-      "worth_reading": 0.78,
-      "novelty": 1.81,
+      "worth_reading": 0.77,
+      "novelty": 1.85,
       "kind": "benchmark_or_eval",
-      "priority": 0.727
+      "priority": 0.724
     },
     {
       "title": "AgentsOS: A Bare-Metal Rust OS Kernel for Multi-Agent Systems",
@@ -115,31 +115,9 @@
       "published": "2026-12-09T19:03:36Z",
       "category": "cs.MA",
       "worth_reading": 0.67,
-      "novelty": 2.46,
+      "novelty": 2.43,
       "kind": "new_method",
-      "priority": 0.715
-    },
-    {
-      "title": "MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search",
-      "summary": "Multimodal large language models (MLLMs) are now capable of leveraging external search tools for visual question answering. However, existing multimodal deep research systems still exhibit shallow multimodal reasoning. Current benchmarks typically rely on a single image, after which retrieval and reasoning proceed largely in the textual domain. Likewise, most data generation pipelines remain text-centric, using images primarily as retrieval cues rather than integral components of reasoning. This setup fails to capture challenges such as cross-image evidence aggregation, visual disambiguation, and reasoning over distributed visual context. To quantify these limitations, we introduce MI-MMSearch, a benchmark of 339 questions spanning 1-image, 2-image, and 3-image settings. Our tasks require joint reasoning over interconnected visual and textual evidence distributed across multiple images and external knowledge sources, preventing reliance on single-image or text-only shortcuts. The evaluations of state-of-the-art multimodal search agents on our benchmark reveals significant performance degradation as image cardinality increases, exposing failures in cross-image grounding, planning, and multimodal tool use. These findings highlight the need for deeper integration of visual evidence in future MLLM-based research agents.",
-      "link": "http://arxiv.org/abs/2612.17347v1",
-      "published": "2026-12-10T18:59:59Z",
-      "category": "cs.AI",
-      "worth_reading": 0.81,
-      "novelty": 1.47,
-      "kind": "benchmark_or_eval",
-      "priority": 0.714
-    },
-    {
-      "title": "ATLAS: Agentic ASR Tuning for Research Labor Scaling",
-      "summary": "Multilingual automatic speech recognition (ASR) models now cover a wide range of languages, but adapting them to a specific low-resource language still requires substantial research labor. This labor does not scale easily, because adaptation to each new language remains dependent on human trial-and-error. We tackle this bottleneck by introducing \\textit{A}gentic ASR \\textit{T}uning for Research \\textit{LA}bor \\textit{S}caling (\\textit{ATLAS}), an open-source agent workflow built on ESPnet3 that automates iterative experimentation. Given a natural-language objective and an initial recipe, ATLAS executes experiments and accumulates empirical knowledge to guide subsequent decisions. We evaluate ATLAS in two complementary settings: low-resource ASR tasks on seven languages for assessing the agent's capability to autonomously adapt systems, and the 100-hour subset of LibriSpeech as a controlled setting for analyzing compute and research labor efficiency. We compare against Optuna, a standard hyperparameter-optimization framework, zero-shot multilingual ASR baselines and expert human tuning in terms of ASR performance. Results suggest that autonomous agents can reduce manual trial-and-error in low-resource ASR, approaching strong non-agent performance on most languages while requiring substantially less human effort.",
-      "link": "http://arxiv.org/abs/2612.17287v1",
-      "published": "2026-12-10T18:47:10Z",
-      "category": "cs.CL",
-      "worth_reading": 0.78,
-      "novelty": 1.64,
-      "kind": "applied_system",
-      "priority": 0.71
+      "priority": 0.712
     },
     {
       "title": "Concordia Island: A Sandbox World for Evaluating Psychology with Generative Agents",
@@ -147,10 +125,32 @@
       "link": "http://arxiv.org/abs/2612.16981v1",
       "published": "2026-12-10T15:56:36Z",
       "category": "cs.MA",
-      "worth_reading": 0.73,
+      "worth_reading": 0.74,
       "novelty": 1.91,
       "kind": "benchmark_or_eval",
-      "priority": 0.702
+      "priority": 0.709
+    },
+    {
+      "title": "MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search",
+      "summary": "Multimodal large language models (MLLMs) are now capable of leveraging external search tools for visual question answering. However, existing multimodal deep research systems still exhibit shallow multimodal reasoning. Current benchmarks typically rely on a single image, after which retrieval and reasoning proceed largely in the textual domain. Likewise, most data generation pipelines remain text-centric, using images primarily as retrieval cues rather than integral components of reasoning. This setup fails to capture challenges such as cross-image evidence aggregation, visual disambiguation, and reasoning over distributed visual context. To quantify these limitations, we introduce MI-MMSearch, a benchmark of 339 questions spanning 1-image, 2-image, and 3-image settings. Our tasks require joint reasoning over interconnected visual and textual evidence distributed across multiple images and external knowledge sources, preventing reliance on single-image or text-only shortcuts. The evaluations of state-of-the-art multimodal search agents on our benchmark reveals significant performance degradation as image cardinality increases, exposing failures in cross-image grounding, planning, and multimodal tool use. These findings highlight the need for deeper integration of visual evidence in future MLLM-based research agents.",
+      "link": "http://arxiv.org/abs/2612.17347v1",
+      "published": "2026-12-10T18:59:59Z",
+      "category": "cs.AI",
+      "worth_reading": 0.8,
+      "novelty": 1.45,
+      "kind": "benchmark_or_eval",
+      "priority": 0.705
+    },
+    {
+      "title": "ATLAS: Agentic ASR Tuning for Research Labor Scaling",
+      "summary": "Multilingual automatic speech recognition (ASR) models now cover a wide range of languages, but adapting them to a specific low-resource language still requires substantial research labor. This labor does not scale easily, because adaptation to each new language remains dependent on human trial-and-error. We tackle this bottleneck by introducing \\textit{A}gentic ASR \\textit{T}uning for Research \\textit{LA}bor \\textit{S}caling (\\textit{ATLAS}), an open-source agent workflow built on ESPnet3 that automates iterative experimentation. Given a natural-language objective and an initial recipe, ATLAS executes experiments and accumulates empirical knowledge to guide subsequent decisions. We evaluate ATLAS in two complementary settings: low-resource ASR tasks on seven languages for assessing the agent's capability to autonomously adapt systems, and the 100-hour subset of LibriSpeech as a controlled setting for analyzing compute and research labor efficiency. We compare against Optuna, a standard hyperparameter-optimization framework, zero-shot multilingual ASR baselines and expert human tuning in terms of ASR performance. Results suggest that autonomous agents can reduce manual trial-and-error in low-resource ASR, approaching strong non-agent performance on most languages while requiring substantially less human effort.",
+      "link": "http://arxiv.org/abs/2612.17287v1",
+      "published": "2026-12-10T18:47:10Z",
+      "category": "cs.CL",
+      "worth_reading": 0.77,
+      "novelty": 1.58,
+      "kind": "applied_system",
+      "priority": 0.697
     },
     {
       "title": "Intervened partial replay for multi-turn agent trajectory repair",
@@ -158,10 +158,10 @@
       "link": "http://arxiv.org/abs/2612.17271v1",
       "published": "2026-12-10T18:41:41Z",
       "category": "cs.AI",
-      "worth_reading": 0.76,
-      "novelty": 1.64,
+      "worth_reading": 0.75,
+      "novelty": 1.65,
       "kind": "new_method",
-      "priority": 0.696
+      "priority": 0.69
     },
     {
       "title": "Personal Agent Market with Verification",
@@ -169,10 +169,10 @@
       "link": "http://arxiv.org/abs/2612.15861v1",
       "published": "2026-12-09T22:27:34Z",
       "category": "cs.MA",
-      "worth_reading": 0.69,
-      "novelty": 1.7,
+      "worth_reading": 0.7,
+      "novelty": 1.74,
       "kind": "new_method",
-      "priority": 0.653
+      "priority": 0.664
     },
     {
       "title": "On the science of autonomous research and discovery I",
@@ -180,10 +180,10 @@
       "link": "http://arxiv.org/abs/2612.15488v1",
       "published": "2026-12-09T18:59:03Z",
       "category": "cs.MA",
-      "worth_reading": 0.71,
-      "novelty": 1.52,
+      "worth_reading": 0.69,
+      "novelty": 1.49,
       "kind": "benchmark_or_eval",
-      "priority": 0.649
+      "priority": 0.632
     },
     {
       "title": "Learning to Share, Not to Reason: What Recursive Collective Intelligence Teaches LLM Agent Groups",
@@ -192,9 +192,9 @@
       "published": "2026-12-09T17:46:54Z",
       "category": "cs.MA",
       "worth_reading": 0.72,
-      "novelty": 1.31,
+      "novelty": 1.28,
       "kind": "benchmark_or_eval",
-      "priority": 0.635
+      "priority": 0.632
     },
     {
       "title": "Would Firms Adopt LLM Pricing Agents? Algorithm-Choice Equilibria, Punishment Tests and Finite-Horizon Play",
@@ -203,9 +203,9 @@
       "published": "2026-12-09T17:17:39Z",
       "category": "cs.MA",
       "worth_reading": 0.62,
-      "novelty": 1.92,
+      "novelty": 1.91,
       "kind": "benchmark_or_eval",
-      "priority": 0.626
+      "priority": 0.625
     },
     {
       "title": "CAFE: Cost-efficient Agentic Explanation of SAE Features via Stagnation-aware Early Stopping",
@@ -213,21 +213,21 @@
       "link": "http://arxiv.org/abs/2612.17119v1",
       "published": "2026-12-10T17:08:50Z",
       "category": "cs.CL",
-      "worth_reading": 0.73,
-      "novelty": 1.01,
+      "worth_reading": 0.74,
+      "novelty": 1.0,
       "kind": "new_method",
-      "priority": 0.612
+      "priority": 0.618
     },
     {
-      "title": "Understanding Business Values and Challenges to Design an Innovative Agentic AI Solution in FinTech Data Governance",
-      "summary": "The shift from reactive Generative AI models to autonomous Agentic AI offers a fundamental change in Information Systems practice. This is also adopted in high-stakes Financial Risk Compliance operations that face significant sociotechnical and algorithmic vulnerabilities. Current FinTech workflows and isolated single-agent models struggle to handle the strong emergence and generative novelty in multi-agent ecosystems, leading to a notable attribution gap regarding legal liability and epistemic authority. Using an enhanced Design Science Research approach this study designs a new adaptive tri-agent agentic AI artefact featuring unique complexity-based routing model that stochastically switches internal capabilities between specialized agents, managed by a Multi-Agent Reinforcement Learning. Empirical results from automated evaluations and industry workshops show the artefact achieves a 96% reduction in computational inference costs compared to monolithic models (a result first reported in Sheikh & Miah, 2026). The study also addresses technostress by formalizing a deliberate redesign of the human-AI configuration through agent-specific Key Performance Indicators and Standard Operating Procedures. The artefact is TRIAG (Tri-Reinforced Infused Generative Agents); this paper extends it with complexity-based routing and derives design requirements, principles and features from it.",
-      "link": "http://arxiv.org/abs/2612.16198v1",
-      "published": "2026-12-10T06:17:03Z",
-      "category": "cs.MA",
-      "worth_reading": 0.61,
-      "novelty": 1.78,
+      "title": "AgentOpt v0.2 Technical Report: Cost-Efficient Multi-Objective Client-Side Optimization for LLM Agent Systems",
+      "summary": "Choosing a model for each role in an LLM workflow requires comparing complete assignments on task quality and deployment cost. Evaluating every assignment becomes expensive as the number of roles and candidate models grows.   AgentOpt is a framework-agnostic software package for evaluating and selecting LLM agent configurations. It tracks model usage, cost, and latency while evaluating candidate model assignments. Building on the single-objective search in v0.1, v0.2 adds Pareto recommendations over task quality and deployment cost. The core algorithm for these recommendations, Cost-Coupled Gittins (CC-Gittins), uses the coupling between evaluation and deployment costs to decide which assignments to evaluate next. An interactive interface lets developers follow the search and inspect the recommended configurations before choosing one that fits their deployment budget.   Our companion study evaluated CC-Gittins through offline replay on eight benchmarks spanning two to five roles and up to 1,681 candidate assignments. At the checkpoint corresponding to 30% of exhaustive evaluation cost, mean precision against the empirical reference Pareto frontier ranged from 82% to 100%, and mean recall ranged from 65% to 100% across benchmarks. Results for each fixed benchmark matrix were averaged over 20 search seeds.",
+      "link": "http://arxiv.org/abs/2612.17228v1",
+      "published": "2026-12-10T18:12:47Z",
+      "category": "cs.LG",
+      "worth_reading": 0.69,
+      "novelty": 1.27,
       "kind": "new_method",
-      "priority": 0.605
+      "priority": 0.61
     }
   ]
 }
